@@ -1,0 +1,32 @@
+@using DocumentProtectionWatermark.Models
+@{ var current = ViewContext.RouteData.Values["id"]?.ToString(); }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <base href="@Url.Content("~/")" />
+    <title>@ViewData["Title"] - Document protection and watermark</title>
+    <link rel="stylesheet" href="css/site.css" asp-append-version="true" />
+</head>
+<body>
+<header class="top">
+    <strong>Document protection and watermark</strong>
+    <span class="muted">Syncfusion Document SDK</span>
+</header>
+<div class="shell">
+    <nav class="side">
+        @foreach (var g in FeatureCatalog.All.GroupBy(f => f.Group))
+        {
+            <div class="group">@g.Key</div>
+            @foreach (var f in g)
+            {
+                <a class="@(current == f.Id ? "active" : "")" href="@f.Id">@f.Title</a>
+            }
+        }
+    </nav>
+    <main>@RenderBody()</main>
+</div>
+<script src="js/site.js" asp-append-version="true"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+:root { --bg:#fff; --fg:#1b1f24; --muted:#667085; --line:#e4e7ec; --soft:#f7f8fa; --accent:#1f6feb; --ok:#067647; --okbg:#e7f6ec; --warn:#93370d; --warnbg:#fef3e2; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14171c; --fg:#e8eaed; --muted:#98a2b3; --line:#2b313a; --soft:#1b1f26; --accent:#5b9dff; --ok:#6ce9a6; --okbg:#10301f; --warn:#fec84b; --warnbg:#3a2a0b; } }
+* { box-sizing: border-box; }
+body { margin:0; font:14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--fg); }
+a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+.top { display:flex; gap:12px; align-items:baseline; padding:12px 20px; border-bottom:1px solid var(--line); }
+.muted { color:var(--muted); }
+.shell { display:grid; grid-template-columns:200px minmax(0,1fr); min-height:calc(100vh - 50px); }
+.side { border-right:1px solid var(--line); background:var(--soft); padding:12px 8px; display:flex; flex-direction:column; gap:2px; }
+.side .group { font-size:11px; color:var(--muted); padding:10px 8px 4px; }
+.side a { padding:7px 10px; border-radius:8px; color:var(--fg); }
+.side a:hover { background:var(--line); text-decoration:none; }
+.side a.active { background:var(--accent); color:#fff; }
+main { padding:24px 28px; width:100%; max-width:760px; margin:0 auto; }
+h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:16px; margin:20px 0 8px; }
+.panel { display:flex; flex-direction:column; gap:10px; border:1px solid var(--line); border-radius:12px; padding:16px; }
+.panel h2 { margin:0; }
+.drop { border:1px dashed var(--line); border-radius:8px; padding:12px; display:flex; flex-direction:column; gap:8px; }
+.row { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+input[type=text], input[type=number], select { width:100%; padding:7px 9px; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--fg); font:inherit; }
+.check { display:flex; gap:6px; align-items:center; }
+button { padding:8px 14px; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--fg); font:inherit; cursor:pointer; }
+button.primary { background:var(--fg); color:var(--bg); border-color:var(--fg); }
+details { margin-top:8px; } summary { cursor:pointer; font-weight:500; }
+pre { background:var(--soft); border:1px solid var(--line); border-radius:8px; padding:12px; overflow:auto; font-size:12.5px; }
+.err { color:#b42318; }
+@media (max-width:800px) { .shell { grid-template-columns:1fr; } .side { flex-direction:row; flex-wrap:wrap; } }
+
+.docs { margin:16px 0; }
+
+
