@@ -14,12 +14,16 @@ public class WordService
         if (r.ApplyWatermark)
         {
             var o = r.Watermark;
-            doc.Watermark = new TextWatermark(o.Text, "Arial", 0, 0) // 0 = auto-size to fit
+            float size = Math.Clamp(o.FontSize, 10, 200);
+            // TextWatermark(text, fontName, width, height): Word fits the text to this box, so its size follows the font size.
+            var watermark = new TextWatermark(o.Text, "Arial", Math.Max(150, o.Text.Length * size * 0.6f), size * 1.4f)
             {
+                Size = size,                  // font size
                 Color = Color.Red,
-                Semitransparent = o.Opacity < 1f,
+                Semitransparent = true,       // Word supports on/off only, not a percentage
                 Layout = o.Position == WatermarkPosition.Horizontal ? WatermarkLayout.Horizontal : WatermarkLayout.Diagonal,
             };
+            doc.Watermark = watermark;
         }
 
         if (r.HasPassword)
@@ -30,4 +34,6 @@ public class WordService
         return ms.ToArray();
     }
 }
+
+
 

@@ -46,4 +46,7 @@ public record Feature(
     bool ShowPassword,
     bool ShowPages,
     DocLink[] Links,
-    string Snippet);
+    string Snippet,
+    bool ShowOpacity = true,
+    bool ShowTiled = true);
+

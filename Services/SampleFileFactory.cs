@@ -69,7 +69,7 @@ public class SampleFileFactory
             new[] { new SKColor(0x1F, 0x6F, 0xEB), new SKColor(0x7B, 0x2F, 0xF7) }, SKShaderTileMode.Clamp);
         using var bg = new SKPaint { Shader = shader };
         c.DrawRect(0, 0, 1200, 800, bg);
-        using var font = new SKFont(SKTypeface.FromFamilyName("Arial", SKFontStyle.Bold), 56);
+        using var font = new SKFont(FontProvider.Typeface, 56);
         using var white = new SKPaint { Color = SKColors.White, IsAntialias = true };
         c.DrawText("Sample image", 60, 120, SKTextAlign.Left, font, white);
         using var data = surface.Snapshot().Encode(SKEncodedImageFormat.Png, 100);
@@ -83,5 +83,6 @@ public class SampleFileFactory
         yield return ("sample-notes.docx", Word());
     }
 }
+
 
 

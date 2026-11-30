@@ -45,19 +45,19 @@ doc.Save(outputStream);
 """
 using var doc = new WordDocument(inputStream, FormatType.Automatic);
 
-// Watermark
-doc.Watermark = new TextWatermark("CONFIDENTIAL", "Arial", 0, 0)   // 0 = auto-size
-{
-    Color = Color.Red,
-    Semitransparent = true,
-    Layout = WatermarkLayout.Diagonal
-};
+// Watermark: text, font name, width and height of the watermark box
+var watermark = new TextWatermark("CONFIDENTIAL", "Arial", 450, 100);
+watermark.Size = 72;                         // font size
+watermark.Color = Color.Red;
+watermark.Layout = WatermarkLayout.Diagonal; // or Horizontal
+watermark.Semitransparent = true;
+doc.Watermark = watermark;
 
 // Password
 doc.EncryptDocument(password);
 
 doc.Save(outputStream, FormatType.Docx);
-"""),
+""", ShowOpacity: false, ShowTiled: false),
         new("protect-excel", "Excel", "Protect and watermark", ".xlsx,.xls", "Syncfusion XlsIO library",
             "Applies a watermark image as the worksheet background and adds a password to an Excel workbook.",
             false, true, false, true, false,
@@ -149,5 +149,6 @@ for (int i = 0; i < converter.PageCount; i++)
 
     public static Feature? Find(string id) => All.FirstOrDefault(f => f.Id == id);
 }
+
 
 
