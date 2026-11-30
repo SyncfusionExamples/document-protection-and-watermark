@@ -21,7 +21,8 @@ public class ImageWatermarkService
     {
         // Scale the font to the image so the watermark is visible on both thumbnails and photos.
         float size = Math.Max(12f, o.FontSize * Math.Min(w, h) / 600f);
-        using var font = new SKFont(FontProvider.Typeface, size);
+        using var typeface = SKTypeface.FromFamilyName("Arial", SKFontStyle.Bold);
+        using var font = new SKFont(typeface, size);
         using var paint = new SKPaint
         {
             IsAntialias = true,
@@ -54,7 +55,6 @@ public class ImageWatermarkService
         }
     }
 }
-
 
 
 

@@ -8,7 +8,7 @@ All pages are served under `/document-protection-and-watermark/`.
 
 - Home (`/`): redirects to the PDF page.
 - PDF (`/protect-pdf`): add a text watermark and an AES 256-bit password.
-- Word (`/protect-word`): add a text watermark and a password.
+- Word (`/protect-word`): add a text or picture watermark and a password.
 - Excel (`/protect-excel`): add a watermark image as the worksheet background and a password.
 - Image (`/protect-image`): add a text watermark with SkiaSharp. With a password, the image downloads in an AES 256-bit password-protected ZIP.
 - ZIP (`/protect-zip`): add files to an AES 256-bit password-protected ZIP.
@@ -17,10 +17,28 @@ All pages are served under `/document-protection-and-watermark/`.
 
 Each page lets you upload a file or use a built-in sample file, then download the output with the Apply (or Convert) button. A "View code" section shows the API calls used, with links to the Syncfusion documentation.
 
+## Word watermark options
+
+The Word page (only) has two checkboxes that behave like radio buttons: **Text Watermark** and **Picture Watermark**. Nothing is shown until one is checked, checking one unchecks the other, and with neither checked no watermark is added. Only the selected type is applied; the other type's settings are ignored. The password option works as before.
+
+| Text Watermark | Picture Watermark |
+|---|---|
+| Watermark Text | Upload Picture (PNG, JPG, BMP, GIF) |
+| Layout: Diagonal or Horizontal | Scale: Auto (default), 500%, 200%, 150%, 100%, 50% |
+| Font Size | Washout |
+| Width, Height | |
+| Semi Transparent | |
+
+Notes:
+
+- Text defaults: if a text field is left empty, Word uses `CONFIDENTIAL`, font size 60, width 500 and height 100 (also pre-filled in the form).
+- The picture watermark has no width or height; use Scale (Auto keeps the Word default).
+- Backend: `OperationRequest` carries `WatermarkType` plus the text and picture settings; `ApiController` validates the selected type and `WordService` applies it. The PDF and Image pages keep their original text watermark form.
+
 ## Features
 
 - PDF: text watermark with transparency and rotation using `PdfGraphics`, and AES 256-bit encryption with `PdfDocument.Security`.
-- Word: `TextWatermark` and password protection with `WordDocument.EncryptDocument`.
+- Word: `TextWatermark` or `PictureWatermark` and password protection with `WordDocument.EncryptDocument`.
 - Excel: watermark image set as the sheet background through `PageSetup`, and password protection with `IWorkbook.PasswordToOpen`.
 - Image: text watermark drawn with SkiaSharp (diagonal, horizontal or tiled).
 - ZIP: AES 256-bit password protection with `ZipArchive.Protect` from Syncfusion Compression.

@@ -28,4 +28,9 @@ pre { background:var(--soft); border:1px solid var(--line); border-radius:8px; p
 
 .docs { margin:16px 0; }
 
-
+.wm { border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin:0; display:flex; flex-direction:column; gap:10px; min-width:0; }
+.wm legend { font-weight:500; padding:0 4px; }
+.wm-types { display:flex; gap:20px; flex-wrap:wrap; }
+.wm-section { display:flex; flex-direction:column; gap:10px; }
+.wm-section[hidden] { display:none; }
+.wm label:not(.check) { display:flex; flex-direction:column; gap:4px; }

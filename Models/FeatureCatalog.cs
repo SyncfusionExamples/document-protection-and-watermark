@@ -3,7 +3,7 @@ namespace DocumentProtectionWatermark.Models;
 public static class FeatureCatalog
 {
     private const string Pdf = "https://help.syncfusion.com/document-processing/pdf/pdf-library/net/";
-    private const string Doc = "https://help.syncfusion.com/document-processing/word/";    
+    private const string Doc = "https://help.syncfusion.com/document-processing/word/word-library/net/";    
 
     public static readonly IReadOnlyList<Feature> All = new List<Feature>
     {
@@ -39,29 +39,38 @@ doc.Security.OwnerPassword = password + "-owner"; // required to change permissi
 doc.Save(outputStream);
 """),
         new("protect-word", "Word", "Protect and watermark", ".docx,.doc", "Syncfusion DocIO library",
-            "Adds a text watermark and a password to a Word document.",
+            "Adds a text or picture watermark and a password to a Word document.",
             false, true, true, true, false,
-            new[]{ new DocLink("Protect Word", Doc + "word-library/net/working-with-security"), new DocLink("Watermark Word", Doc + "word-library/net/applying-watermark") },
+            new[]{ new DocLink("Protect Word", Doc + "working-with-security"), new DocLink("Watermark Word", Doc + "applying-watermark#picture-watermark") },
 """
 using var doc = new WordDocument(inputStream, FormatType.Automatic);
 
-// Watermark: text, font name, width and height of the watermark box
-var watermark = new TextWatermark("CONFIDENTIAL", "Arial", 450, 100);
-watermark.Size = 72;                         // font size
-watermark.Color = Color.Red;
-watermark.Layout = WatermarkLayout.Diagonal; // or Horizontal
-watermark.Semitransparent = true;
-doc.Watermark = watermark;
+// Text watermark
+doc.Watermark = new TextWatermark("CONFIDENTIAL", "Arial", 500, 100)   // text, font, width, height
+{
+    Size = 60,                          // Font Size
+    Color = Color.Red,
+    Semitransparent = true,             // Semi Transparent
+    Layout = WatermarkLayout.Diagonal   // or Horizontal
+};
+
+// Picture watermark
+doc.Watermark = new PictureWatermark
+{
+    Scaling = 150,                      // Scale (leave unset for Auto)
+    Washout = true                      // Washout
+};
+((PictureWatermark)doc.Watermark).LoadPicture(pictureBytes);
 
 // Password
 doc.EncryptDocument(password);
 
 doc.Save(outputStream, FormatType.Docx);
-""", ShowOpacity: false, ShowTiled: false),
+""", true),
         new("protect-excel", "Excel", "Protect and watermark", ".xlsx,.xls", "Syncfusion XlsIO library",
             "Applies a watermark image as the worksheet background and adds a password to an Excel workbook.",
             false, true, false, true, false,
-            new[]{ new DocLink("Protect Excel", "https://help.syncfusion.com/document-processing/excel/excel-library/net/security#protect-workbook"), new DocLink("Watermark Excel", "https://support.syncfusion.com/kb/article/2712/how-to-insert-watermark-in-excel-document-in-c-vbnet") },
+            new[]{ new DocLink("Protect Excel", "https://help.syncfusion.com/document-processing/excel/excel-library/net/security"), new DocLink("Watermark Excel", "https://support.syncfusion.com/kb/article/2712/how-to-insert-watermark-in-excel-document-in-c-vbnet") },
 """
 using var engine = new ExcelEngine();
 IApplication app = engine.Excel;
@@ -123,7 +132,7 @@ zip.Close();
         new("word-to-image", "Word to image", "Convert", ".docx,.doc", "Syncfusion DocIO and DocIORenderer",
             "Renders each page of a Word document as a PNG image. Several pages are downloaded in a ZIP.",
             false, false, false, false, true,
-            new[]{ new DocLink("Word to image", Doc + "conversions/word-to-image/overview#convert-word-to-image") },
+            new[]{ new DocLink("Word to image", "https://help.syncfusion.com/document-processing/word/conversions/word-to-image/net/word-to-image#convert-word-to-image") },
 """
 using var doc = new WordDocument(inputStream, FormatType.Automatic);
 using var renderer = new DocIORenderer();
@@ -149,6 +158,5 @@ for (int i = 0; i < converter.PageCount; i++)
 
     public static Feature? Find(string id) => All.FirstOrDefault(f => f.Id == id);
 }
-
 
 

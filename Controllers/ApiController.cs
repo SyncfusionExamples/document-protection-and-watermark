@@ -28,6 +28,8 @@ public class ApiController : ControllerBase
         var feature = FeatureCatalog.Find(id)!;
         if (feature.ShowPassword && r.ApplyPassword && string.IsNullOrWhiteSpace(r.Password))
             return BadRequest(new { error = "Enter a password, or turn off password protection." });
+        if (feature.WatermarkTypes && ValidateWatermark(r) is { } watermarkError)
+            return BadRequest(new { error = watermarkError });
 
         try
         {
@@ -47,7 +49,8 @@ public class ApiController : ControllerBase
         bool useSample = r.UseSample || file is null;
         byte[] Input(Func<byte[]> sample) => useSample ? sample() : ReadAll(file!);
         string BaseName() => useSample ? "sample" : Path.GetFileNameWithoutExtension(file!.FileName);
-        string suffix = r.HasPassword ? "-protected" : "-watermarked";
+        bool noWatermark = FeatureCatalog.Find(id)!.WatermarkTypes && r.WatermarkType == WatermarkType.None;   // Word page only
+        string suffix = r.HasPassword ? "-protected" : noWatermark ? "-output" : "-watermarked";
 
         switch (id)
         {
@@ -88,6 +91,24 @@ public class ApiController : ControllerBase
                 return Images(_convert.PdfToImages(new MemoryStream(Input(_samples.Pdf)), r.MaxPages), BaseName());
         }
         throw new InvalidOperationException("Unknown operation.");
+    }
+
+    private static readonly string[] PictureExtensions = { ".png", ".jpg", ".jpeg", ".bmp", ".gif" };
+
+    /// <summary>Checks only the settings of the selected watermark type; the other type's settings are ignored.</summary>
+    private static string? ValidateWatermark(OperationRequest r)
+    {
+        switch (r.WatermarkType)
+        {
+            case WatermarkType.Text:
+                break;   // empty text, font size, width or height fall back to the defaults
+            case WatermarkType.Picture:
+                if (r.PictureFile is null || r.PictureFile.Length == 0) return "Choose a picture for the watermark.";
+                if (!PictureExtensions.Contains(Path.GetExtension(r.PictureFile.FileName).ToLowerInvariant()))
+                    return "The watermark picture must be a PNG, JPG, BMP or GIF image.";
+                break;
+        }
+        return null;
     }
 
     private OperationResult Images(List<byte[]> pages, string name)
