@@ -3,8 +3,7 @@ namespace DocumentProtectionWatermark.Models;
 public static class FeatureCatalog
 {
     private const string Pdf = "https://help.syncfusion.com/document-processing/pdf/pdf-library/net/";
-    private const string Doc = "https://help.syncfusion.com/document-processing/word/word-library/net/";
-    private const string Xls = "https://help.syncfusion.com/document-processing/excel/excel-library/net/";
+    private const string Doc = "https://help.syncfusion.com/document-processing/word/";    
 
     public static readonly IReadOnlyList<Feature> All = new List<Feature>
     {
@@ -42,7 +41,7 @@ doc.Save(outputStream);
         new("protect-word", "Word", "Protect and watermark", ".docx,.doc", "Syncfusion DocIO library",
             "Adds a text watermark and a password to a Word document.",
             false, true, true, true, false,
-            new[]{ new DocLink("Protect Word", Doc + "working-with-security"), new DocLink("Watermark Word", Doc + "working-with-watermarks") },
+            new[]{ new DocLink("Protect Word", Doc + "word-library/net/working-with-security"), new DocLink("Watermark Word", Doc + "word-library/net/applying-watermark") },
 """
 using var doc = new WordDocument(inputStream, FormatType.Automatic);
 
@@ -62,7 +61,7 @@ doc.Save(outputStream, FormatType.Docx);
         new("protect-excel", "Excel", "Protect and watermark", ".xlsx,.xls", "Syncfusion XlsIO library",
             "Applies a watermark image as the worksheet background and adds a password to an Excel workbook.",
             false, true, false, true, false,
-            new[]{ new DocLink("Protect Excel", Xls + "working-with-security"), new DocLink("Watermark Excel", "https://support.syncfusion.com/kb/article/2712/how-to-insert-watermark-in-excel-document-in-c-vbnet") },
+            new[]{ new DocLink("Protect Excel", "https://help.syncfusion.com/document-processing/excel/excel-library/net/security#protect-workbook"), new DocLink("Watermark Excel", "https://support.syncfusion.com/kb/article/2712/how-to-insert-watermark-in-excel-document-in-c-vbnet") },
 """
 using var engine = new ExcelEngine();
 IApplication app = engine.Excel;
@@ -82,7 +81,7 @@ workbook.Close();
         new("protect-image", "Image", "Protect and watermark", ".png,.jpg,.jpeg,.bmp", "SkiaSharp and Syncfusion Compression",
             "Draws a text watermark with SkiaSharp. With a password, the image is downloaded in an AES 256-bit password-protected ZIP.",
             false, true, true, true, false,
-            new[]{ new DocLink("Watermark image (SkiaSharp)", "https://learn.microsoft.com/dotnet/api/skiasharp.skcanvas.drawtext"), new DocLink("Protect ZIP", "https://help.syncfusion.com/document-processing/excel/excel-library/net/faqs/how-to-protect-the-zip-files-using-syncfusion-compression-base") },
+            new[]{ new DocLink("Protect ZIP", "https://help.syncfusion.com/document-processing/excel/excel-library/net/faqs/how-to-protect-the-zip-files-using-syncfusion-compression-base") },
 """
 // Watermark with SkiaSharp
 using var bitmap  = SKBitmap.Decode(inputStream);
@@ -124,7 +123,7 @@ zip.Close();
         new("word-to-image", "Word to image", "Convert", ".docx,.doc", "Syncfusion DocIO and DocIORenderer",
             "Renders each page of a Word document as a PNG image. Several pages are downloaded in a ZIP.",
             false, false, false, false, true,
-            new[]{ new DocLink("Word to image", Doc + "word-to-image") },
+            new[]{ new DocLink("Word to image", Doc + "conversions/word-to-image/overview#convert-word-to-image") },
 """
 using var doc = new WordDocument(inputStream, FormatType.Automatic);
 using var renderer = new DocIORenderer();
@@ -135,7 +134,7 @@ Stream[] pages = doc.RenderAsImages();
         new("pdf-to-image", "PDF to image", "Convert", ".pdf", "Syncfusion PdfToImageConverter",
             "Renders each page of a PDF document as a PNG image. Several pages are downloaded in a ZIP.",
             false, false, false, false, true,
-            new[]{ new DocLink("PDF to image", "https://help.syncfusion.com/document-processing/pdf/conversions/pdf-to-image/net/convert-pdf-to-image-in-aspnet-core") },
+            new[]{ new DocLink("PDF to image", "https://help.syncfusion.com/document-processing/pdf/conversions/pdf-to-image/net/convert-pdf-file-to-image-in-asp-net-core") },
 """
 using var converter = new PdfToImageConverter();
 converter.Load(inputStream);
